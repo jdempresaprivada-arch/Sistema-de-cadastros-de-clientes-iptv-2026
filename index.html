@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>JAILTON IPTV PREMIUM - Gestão de Clientes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #0a0f1e;
+    position: relative;
+    color: #f0f3fa;
+  }
+
+  /* Textura profissional sutil */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cGF0aCBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDMiIGQ9Ik0wIDBoNDB2NDBIMHoiLz48cGF0aCBkPSJNMjAgMjBhMjAgMjAgMCAwIDEgMC0yMCAyMCAyMCAwIDAgMSAwIDQwej0iIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgiIHN0cm9rZS13aWR0aD0iMC44Ii8+PC9zdmc+');
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+
+  /* Header Premium */
+  .premium-header {
+    background: rgba(10, 15, 30, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 1.2rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .logo-area h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD966, #FFB347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-area p {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    letter-spacing: 1px;
+  }
+
+  .badge-premium {
+    background: rgba(255, 193, 7, 0.2);
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-left: 3px solid #ffb347;
+  }
+
+  /* cards e containers */
+  .glass-card {
+    background: rgba(20, 25, 45, 0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,240,0.12);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    align-items: end;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #cdd9ff;
+  }
+
+  input, select, button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: none;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  input, select {
+    background: #111520;
+    border: 1px solid #2d3348;
+    color: white;
+  }
+
+  input:focus, select:focus {
+    border-color: #ffb347;
+    box-shadow: 0 0 0 2px rgba(255, 180, 71, 0.3);
+  }
+
+  button {
+    background: linear-gradient(95deg, #ff9800, #ffb347);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  button i {
+    margin-right: 8px;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #ffb347;
+    color: #ffb347;
+    box-shadow: none;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255, 180, 71, 0.15);
+    transform: translateY(-1px);
+  }
+
+  /* lista de clientes profissional */
+  .clientes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .clientes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .cliente-card {
+    background: rgba(12, 16, 28, 0.85);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    padding: 1.2rem;
+    transition: all 0.2s;
+    border-left: 5px solid #ffb347;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  }
+
+  .cliente-card:hover {
+    transform: translateY(-4px);
+    background: rgba(22, 28, 45, 0.95);
+  }
+
+  .cliente-info {
+    margin-bottom: 15px;
+  }
+
+  .cliente-nome {
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .cliente-plano {
+    display: inline-block;
+    background: #ffb34720;
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #ffd966;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .card-actions button {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 0.75rem;
+    border-radius: 40px;
+  }
+
+  .msg-success {
+    background: #00b89430;
+    border-left: 5px solid #00b894;
+    padding: 12px;
+    border-radius: 16px;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+
+  /* avisos estilo banner */
+  .alert-banner {
+    background: rgba(220, 53, 69, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+  }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e2a3a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 60px;
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    animation: fadeOut 3s forwards;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px black;
+  }
+
+  @keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0);}
+    70% { opacity: 1; transform: translateY(0);}
+    100% { opacity: 0; transform: translateY(20px); visibility: hidden;}
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.7rem;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 700px) {
+    .app-wrapper { padding: 16px; }
+    .premium-header { flex-direction: column; gap: 10px; text-align: center; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="premium-header">
+    <div class="logo-area">
+      <h1><i class="fas fa-crown"></i> JAILTON IPTV PREMIUM</h1>
+      <p>Gestão de clientes • Qualidade 4K • Suporte 24/7</p>
+    </div>
+    <div class="badge-premium">
+      <i class="fas fa-tv"></i> Mais de 10.000 canais
+    </div>
+  </div>
+
+  <!-- Card de boas vindas dinâmico -->
+  <div class="glass-card" id="welcomeCard">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <div>
+        <i class="fas fa-gift" style="color: #ffb347; font-size: 1.8rem;"></i>
+        <h3 style="margin-top: 6px;">Mensagem de Boas-Vindas</h3>
+        <p style="opacity:0.85; max-width: 500px;">Envie a mensagem institucional para novos clientes ou para todos que desejar.</p>
+      </div>
+      <button id="btnBoasVindasMassiva" class="btn-outline" style="background:#ffb34720;"><i class="fas fa-envelope-open-text"></i> Enviar Boas-Vindas a todos</button>
+    </div>
+  </div>
+
+  <!-- Formulário de cadastro / edição -->
+  <div class="glass-card">
+    <h3><i class="fas fa-user-plus"></i> Cadastrar / Editar Cliente</h3>
+    <form id="formularioCadastro" style="margin-top: 20px;">
+      <div class="form-grid">
+        <div class="input-group">
+          <label><i class="fas fa-user"></i> Nome completo</label>
+          <input type="text" id="campoNome" placeholder="Ex: Jailton Silva" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fab fa-whatsapp"></i> Telefone (WhatsApp)</label>
+          <input type="tel" id="campoTelefone" placeholder="(11) 99999-9999" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-tag"></i> Plano</label>
+          <select id="campoPlano" required>
+            <option value="">Selecione</option>
+            <option value="1 mês">1 mês</option>
+            <option value="2 meses">2 meses</option>
+            <option value="3 meses">3 meses</option>
+            <option value="4 meses">4 meses</option>
+            <option value="5 meses">5 meses</option>
+            <option value="6 meses">6 meses</option>
+            <option value="1 ano">1 ano</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-calendar-alt"></i> Data Entrada</label>
+          <input type="date" id="campoDataEntrada" required>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-calendar-check"></i> Data Saída</label>
+          <input type="date" id="campoDataSaida" required>
+        </div>
+        <div class="input-group">
+          <button type="submit" id="btnSubmitForm"><i class="fas fa-save"></i> Salvar Cliente</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de clientes com alertas de vencimento -->
+  <div class="glass-card" style="padding-bottom: 28px;">
+    <div class="clientes-header">
+      <h3><i class="fas fa-users"></i> Clientes Ativos</h3>
+      <span id="contadorClientes" style="background:#00000040; padding: 4px 12px; border-radius: 50px;">0 clientes</span>
+    </div>
+    <div id="containerAvisos"></div>
+    <div id="listaClientes" class="clientes-grid"></div>
+  </div>
+  <footer>
+    <i class="fas fa-shield-alt"></i> Jailton IPTV Premium - Suporte 34h • 4K • Multi-tela
+  </footer>
+</div>
+
+<script>
+  // ---------- FUNÇÕES PRINCIPAIS ----------
+  function getClientes() {
+    return JSON.parse(localStorage.getItem('clientes_premium_jailton')) || [];
+  }
+
+  function setClientes(clientes) {
+    localStorage.setItem('clientes_premium_jailton', JSON.stringify(clientes));
+  }
+
+  // Função de notificação flutuante
+  function showToast(mensagem, tipo = 'info') {
+    const toast = document.createElement('div');
+    toast.className = 'toast-msg';
+    toast.innerHTML = `<i class="fas ${tipo === 'success' ? 'fa-check-circle' : 'fa-bell'}"></i> ${mensagem}`;
+    document.body.appendChild(toast);
+    setTimeout(() => { toast.remove(); }, 3200);
+  }
+
+  // Simulação de envio via WhatsApp (abre link ou console)
+  function enviarMensagemIndividual(numero, nome, tipoMsg, planoExtra = null) {
+    let telefone = numero.replace(/\D/g, '');
+    if (!telefone.startsWith('55')) telefone = '55' + telefone;
+    let mensagem = '';
+    if (tipoMsg === 'boas_vindas') {
+      mensagem = `🎉 *${nome}*, seja bem-vindo(a) ao *JAILTON IPTV PREMIUM*! 🎉\n\nDesfrute do melhor streaming com qualidade *4K* e suporte *34 horas* por dia. Canais, filmes e séries sem travamentos. Aproveite sua assinatura! 🚀📺`;
+    } else if (tipoMsg === 'aviso_vencimento') {
+      mensagem = `⚠️ *Olá ${nome}*, seu plano IPTV está VENCENDO HOJE! ⚠️\nRenove agora mesmo e continue desfrutando do melhor conteúdo 4K. Fale conosco: Jailton IPTV Premium.`;
+    } else if (tipoMsg === 'personalizada') {
+      mensagem = `📢 *${nome}*, ${planoExtra || "seu plano IPTV está em dia! Aproveite o melhor entretenimento."}`;
+    } else {
+      mensagem = `📺 *${nome}*, sua assinatura Jailton IPTV está ativa. Qualidade 4K e suporte 34h! Obrigado por estar conosco.`;
+    }
+    // URL whatsapp
+    const url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank');
+    showToast(`Mensagem enviada para ${nome} via WhatsApp`, 'success');
+  }
+
+  // Enviar boas vindas MASSIVA (todos os clientes)
+  function enviarBoasVindasTodos() {
+    const clientes = getClientes();
+    if (clientes.length === 0) {
+      showToast("Nenhum cliente cadastrado para enviar boas-vindas.", 'info');
+      return;
+    }
+    let enviados = 0;
+    clientes.forEach(cliente => {
+      if (cliente.telefone && cliente.telefone.trim() !== "") {
+        enviarMensagemIndividual(cliente.telefone, cliente.nome, 'boas_vindas');
+        enviados++;
+      }
+    });
+    if (enviados === 0) showToast("Nenhum número válido encontrado.", 'info');
+    else showToast(`Boas-vindas enviadas para ${enviados} cliente(s).`, 'success');
+  }
+
+  // Renderização completa + avisos
+  function renderizarClientes() {
+    const clientes = getClientes();
+    const listaDiv = document.getElementById('listaClientes');
+    const avisosDiv = document.getElementById('containerAvisos');
+    const contadorSpan = document.getElementById('contadorClientes');
+    contadorSpan.innerText = `${clientes.length} cliente${clientes.length !== 1 ? 's' : ''}`;
+    
+    listaDiv.innerHTML = '';
+    avisosDiv.innerHTML = '';
+    const hoje = new Date().toISOString().split('T')[0];
+
+    clientes.forEach((cliente, idx) => {
+      // Verifica vencimento hoje
+      if (cliente.dataSaida === hoje) {
+        const banner = document.createElement('div');
+        banner.className = 'alert-banner';
+        banner.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ⚠️ ATENÇÃO: O plano de <strong>${cliente.nome}</strong> vence HOJE! <button style="margin-left:auto; background:#ff5722; padding:4px 12px; border-radius:40px;" onclick="enviarAvisoVencimento(${idx})">Enviar Alerta</button>`;
+        avisosDiv.appendChild(banner);
+      }
+
+      // Card cliente
+      const card = document.createElement('div');
+      card.className = 'cliente-card';
+      card.innerHTML = `
+        <div class="cliente-info">
+          <div class="cliente-nome">
+            <span><i class="fas fa-id-card"></i> ${escapeHtml(cliente.nome)}</span>
+            <span class="cliente-plano"><i class="fas fa-clock"></i> ${cliente.plano}</span>
+          </div>
+          <div style="margin: 8px 0 4px; font-size:0.85rem;"><i class="fab fa-whatsapp"></i> ${escapeHtml(cliente.telefone)}</div>
+          <div style="font-size:0.75rem; opacity:0.7;"><i class="fas fa-calendar"></i> Entrada: ${cliente.dataEntrada} | Saída: ${cliente.dataSaida}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-outline" onclick="editarCliente(${idx})"><i class="fas fa-edit"></i> Editar</button>
+          <button class="btn-outline" onclick="alterarPlanoCliente(${idx})"><i class="fas fa-exchange-alt"></i> Plano</button>
+          <button onclick="enviarMsgIndividual(${idx})"><i class="fab fa-whatsapp"></i> Mensagem</button>
+          <button onclick="excluirCliente(${idx})" style="background:#aa2e2e;"><i class="fas fa-trash-alt"></i> Excluir</button>
+        </div>
+      `;
+      listaDiv.appendChild(card);
+    });
+
+    if (clientes.length === 0) {
+      listaDiv.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px;">✨ Nenhum cliente cadastrado. Adicione o primeiro cliente acima ✨</div>';
+    }
+  }
+
+  // utilitário
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Enviar aviso individual de vencimento (externo)
+  window.enviarAvisoVencimento = function(indice) {
+    const clientes = getClientes();
+    const cli = clientes[indice];
+    if(cli && cli.telefone) {
+      enviarMensagemIndividual(cli.telefone, cli.nome, 'aviso_vencimento');
+    } else {
+      showToast("Número inválido", 'info');
+    }
+  };
+
+  // Enviar mensagem personalizada (padrão incentivo)
+  window.enviarMsgIndividual = function(indice) {
+    const clientes = getClientes();
+    const cli = clientes[indice];
+    if(!cli) return;
+    const msgPersonalizada = prompt(`Enviar mensagem para ${cli.nome}:`, `Olá ${cli.nome}, seu acesso IPTV está ativo! Aproveite 4K e suporte 34h. Jailton IPTV Premium.`);
+    if(msgPersonalizada && msgPersonalizada.trim() !== "") {
+      enviarMensagemIndividual(cli.telefone, cli.nome, 'personalizada', msgPersonalizada);
+    } else if(msgPersonalizada === "") {
+      showToast("Mensagem vazia, envio cancelado.", 'info');
+    }
+  };
+
+  // Editar
+  window.editarCliente = function(indice) {
+    const clientes = getClientes();
+    const c = clientes[indice];
+    document.getElementById('campoNome').value = c.nome;
+    document.getElementById('campoTelefone').value = c.telefone;
+    document.getElementById('campoPlano').value = c.plano;
+    document.getElementById('campoDataEntrada').value = c.dataEntrada;
+    document.getElementById('campoDataSaida').value = c.dataSaida;
+    const form = document.getElementById('formularioCadastro');
+    form.dataset.indiceEdicao = indice;
+    document.getElementById('btnSubmitForm').innerHTML = '<i class="fas fa-pen"></i> Atualizar Cliente';
+    // Rolar suavemente
+    form.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Alterar plano com validação
+  window.alterarPlanoCliente = function(indice) {
+    let clientes = getClientes();
+    const planosValidos = ["1 mês","2 meses","3 meses","4 meses","5 meses","6 meses","1 ano"];
+    let novoPlano = prompt("Alterar plano para (ex: 1 mês, 2 meses, 6 meses, 1 ano):", clientes[indice].plano);
+    if(novoPlano && planosValidos.includes(novoPlano.trim())) {
+      clientes[indice].plano = novoPlano.trim();
+      setClientes(clientes);
+      renderizarClientes();
+      showToast(`Plano alterado para ${novoPlano}`, 'success');
+    } else if(novoPlano) {
+      alert("Plano inválido. Use: 1 mês, 2 meses, 3 meses, 4 meses, 5 meses, 6 meses ou 1 ano.");
+    }
+  };
+
+  window.excluirCliente = function(indice) {
+    if(confirm("Tem certeza que deseja excluir este cliente permanentemente?")) {
+      let clientes = getClientes();
+      clientes.splice(indice, 1);
+      setClientes(clientes);
+      renderizarClientes();
+      showToast("Cliente removido.", "success");
+    }
+  };
+
+  // Submit do formulário (criação ou edição)
+  document.getElementById('formularioCadastro').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let clientes = getClientes();
+    const nome = document.getElementById('campoNome').value.trim();
+    const telefone = document.getElementById('campoTelefone').value.trim();
+    const plano = document.getElementById('campoPlano').value;
+    const dataEntrada = document.getElementById('campoDataEntrada').value;
+    const dataSaida = document.getElementById('campoDataSaida').value;
+
+    if(!nome || !telefone || !plano || !dataEntrada || !dataSaida) {
+      alert("Por favor, preencha todos os campos!");
+      return;
+    }
+    if(new Date(dataSaida) < new Date(dataEntrada)) {
+      alert("A data de saída não pode ser anterior à data de entrada.");
+      return;
+    }
+    const clienteObj = { nome, telefone, plano, dataEntrada, dataSaida };
+
+    if(this.dataset.indiceEdicao !== undefined) {
+      const idx = parseInt(this.dataset.indiceEdicao);
+      clientes[idx] = clienteObj;
+      delete this.dataset.indiceEdicao;
+      showToast("Cliente atualizado com sucesso!", "success");
+    } else {
+      clientes.push(clienteObj);
+      showToast(`Cliente ${nome} cadastrado!`, "success");
+    }
+    setClientes(clientes);
+    this.reset();
+    document.getElementById('btnSubmitForm').innerHTML = '<i class="fas fa-save"></i> Salvar Cliente';
+    delete this.dataset.indiceEdicao;
+    renderizarClientes();
+  });
+
+  // botão de boas vindas MASSIVO usando a mensagem institucional
+  document.getElementById('btnBoasVindasMassiva').addEventListener('click', () => {
+    const clientes = getClientes();
+    if(clientes.length === 0) {
+      alert("Não há clientes cadastrados para enviar boas-vindas.");
+      return;
+    }
+    if(confirm(`Enviar mensagem de BOAS-VINDAS para todos os ${clientes.length} clientes? (irá abrir WhatsApp para cada um)`)) {
+      enviarBoasVindasTodos();
+    }
+  });
+
+  // também adicionar funcionalidade de atualização para clientes que vencem hoje adi
